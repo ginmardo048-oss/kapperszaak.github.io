@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jan de man | Kapperszaak in Suriname</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #faf7f2;
+            color: #2e241f;
+            line-height: 1.5;
+        }
+
+        /* natuurlijke, warme kleuren – geïnspireerd op Surinaamse sfeer */
+        :root {
+            --sand: #e9dfc7;
+            --brown: #8b5a2b;
+            --darkbrown: #4a2a1a;
+            --accent: #c57c3c;
+            --light: #fffaf3;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+
+        /* header & navigatie */
+        .top-bar {
+            background-color: var(--darkbrown);
+            color: #f9e7c2;
+            padding: 0.7rem 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .top-bar i {
+            margin-right: 6px;
+        }
+
+        nav {
+            background: white;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid #f0e4d4;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #6b3e1c, #b45f2b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #b96f30;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #3a2a21;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(107deg, #f7efdd 0%, #f3e5d3 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e7dac8;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--darkbrown);
+            margin-bottom: 1rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: #6b4c32;
+            max-width: 700px;
+            margin: 0.5rem auto 1.5rem;
+        }
+
+        .hero .suriname-badge {
+            display: inline-block;
+            background: #d9b38230;
+            backdrop-filter: blur(2px);
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--brown);
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--brown);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* container algemeen */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #34231a;
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        /* diensten grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: 0.2s ease;
+            border: 1px solid #f5e9de;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--darkbrown);
+        }
+
+        .service-card p {
+            color: #5f4a38;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: #fef4e8;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+
+        /* over Jan, extra sfeer */
+        .about-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            background: #fffaf3;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .about-highlight {
+            background: #eedfcb;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            border-left: 6px solid var(--accent);
+        }
+
+        .about-img {
+            flex: 1;
+            text-align: center;
+            background: #e3d2be;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            font-size: 4rem;
+        }
+
+        /* openingstijden & contact info */
+        .info-panels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .panel {
+            background: white;
+            flex: 1;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #f2e5d8;
+        }
+
+        .panel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--darkbrown);
+        }
+
+        .hours-list p {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #f0e2d4;
+        }
+
+        .contact-details {
+            margin-top: 1rem;
+        }
+
+        .contact-details div {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+        }
+
+        .map-placeholder {
+            background: #e9ddce;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #6a4c2c;
+        }
+
+        footer {
+            background: #2f241e;
+            color: #d9cfc2;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--accent);
+        }
+
+        /* mobiel vriendelijk */
+        @media (max-width: 700px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .about-wrap {
+                flex-direction: column;
+            }
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            border-radius: 40px;
+            padding: 0.5rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1faa55;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    ✂️ Sinds 2010 de vertrouwde kapper van Paramaribo en omstreken ✂️
+</div>
+
+<nav>
+    <div class="logo">
+        <h1>Jan de man</h1>
+        <p>✂️ Kappersvakmanschap uit Suriname</p>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#diensten">Knippen & Styling</a></li>
+        <li><a href="#over">Over Jan</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home" class="hero">
+    <h2>Klaar voor een <span style="color:#b45f2b;">verschijning</span>?</h2>
+    <div class="tagline">Precisie kapsels, baardverzorging en trends – midden in het hart van Suriname.</div>
+    <div class="suriname-badge">📍 gevestigd in Paramaribo | Surinaamse gastvrijheid</div>
+    <a href="#contact" class="btn">✂️ Reserveer jouw afspraak</a>
+</section>
+
+<div class="container">
+    <!-- DIENSTEN sectie -->
+    <section id="diensten">
+        <h2 class="section-title">Onze behandelingen</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💈</div>
+                <h3>Herenknippen</h3>
+                <p>Fade, undercut, klassiek of modern – precies zoals jij het wilt.</p>
+                <div class="price">SRD 85</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧔‍♂️</div>
+                <h3>Baard & Scheren</h3>
+                <p>Hot towel treatment, scherpe lijnen en verzorging.</p>
+                <div class="price">SRD 55</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Complete Styling</h3>
+                <p>Wassen, knippen, föhnen + advies op maat.</p>
+                <div class="price">SRD 120</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧒🏽</div>
+                <h3>Kids & Tieners</h3>
+                <p>Voor de kleintjes (t/m 12 jaar) – leuk en geduldig!</p>
+                <div class="price">SRD 55</div>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:1rem; font-size:0.9rem;">* Alle prijzen zijn incl. BTW. Contant of SRD overschrijving mogelijk.</p>
+    </section>
+
+    <!-- OVER JAN (met Surinaamse touch) -->
+    <section id="over">
+        <h2 class="section-title">Ontmoet Jan</h2>
+        <div class="about-wrap">
+            <div class="about-text">
+                <p><strong>Jan de man</strong> – al meer dan 12 jaar een begrip in Paramaribo. Met een passie voor herenkapsels en een oog voor detail creëert Jan een ontspannen sfeer waar iedereen zich welkom voelt. Of je nou een strakke fade wilt of een naturel look, Jan weet precies wat je uitstraling nodig heeft.</p>
+                <div class="about-highlight">
+                    “Een goed kapsel is geen luxe, het is de finishing touch van je dagelijkse zelfvertrouwen. En dat mag ook knip voor knip voelbaar zijn.” – Jan
+                </div>
+                <p>Naast knippen geeft Jan ook graag stylingtips die passen bij het Surinaamse klimaat: luchtig, onderhoudsvriendelijk en altijd sharp. Ook voor bruidskapsels of speciale gelegenheden ben je bij hem aan het juiste adres.</p>
+            </div>
+            <div class="about-img">
+                <div style="font-size: 5rem;">🧔🏽‍♂️✂️</div>
+                <p style="margin-top: 0.5rem; font-weight: bold;">Jan zelf aan het werk</p>
+                <small>vakman met een lach</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & OPENINGSTIJDEN -->
+    <section id="contact">
+        <h2 class="section-title">Bezoek & contact</h2>
+        <div class="info-panels">
+            <div class="panel">
+                <h3>📅 Openingstijden</h3>
+                <div class="hours-list">
+                    <p><span>Maandag - Vrijdag</span> <span>09:00 – 18:00</span></p>
+                    <p><span>Zaterdag</span> <span>09:00 – 16:00</span></p>
+                    <p><span>Zondag</span> <span>Gesloten (op afspraak mogelijk)</span></p>
+                    <p><span>🌴 Feestdagen</span> <span>Beperkt, check onze socials</span></p>
+                </div>
+                <div class="map-placeholder">
+                    📍 <strong>Jan de man Kapper</strong><br>
+                    Zwartenhovenbrugstraat 123, Paramaribo<br>
+                    (tegenover het palmbos, ingang naast de bakkerij)
+                </div>
+            </div>
+            <div class="panel">
+                <h3>📞 Bel / App</h3>
+                <div class="contact-details">
+                    <div>📱 <strong>Telefoon:</strong> +597 876-5432</div>
+                    <div>💬 <strong>WhatsApp:</strong> +597 712-3456</div>
+                    <div>✉️ <strong>E-mail:</strong> info@jandeman.sr</div>
+                    <div>📸 <strong>Instagram:</strong> @jan.deman.kapper</div>
+                </div>
+                <a href="https://wa.me/5977123456?text=Hallo%20Jan,%20ik%20wil%20graag%20een%20afspraak%20maken%20voor%20een%20kapsel!" target="_blank" class="whatsapp-btn">
+                    💬 Stuur een WhatsApp bericht
+                </a>
+                <p style="margin-top: 1rem; font-size: 0.8rem; color:#6e5c4b;">⭐ Reserveren kan ook telefonisch of via WhatsApp. Loop gerust binnen, maar voor drukke dagen raden we een afspraak aan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- extra: social proof / kleine sfeerimpressie -->
+    <section style="background:#f9f2e8; border-radius: 2rem; padding: 2rem; text-align: center; margin-top: 1rem;">
+        <p style="font-size:1.2rem; font-weight:500;">✨ Wat klanten zeggen over Jan de man ✨</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1.5rem;">
+            <div style="max-width: 220px;"><span style="font-size: 1.8rem;">⭐⭐⭐⭐⭐</span><br>“Beste fade van de stad, gezellige babbel en echt Surinaamse gastvrijheid!” – Sergio</div>
+            <div style="max-width: 220px;"><span style="font-size: 1.8rem;">⭐⭐⭐⭐⭐</span><br>“Jan weet wat hij doet, mijn zoon gaat er elke keer stralend vandaan.” – mevrouw Mildred</div>
+            <div style="max-width: 220px;"><span style="font-size: 1.8rem;">⭐⭐⭐⭐⭐</span><br>“Professioneel, sfeervol en altijd precies op tijd. Aanrader!” – Kevin</div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 Jan de man – Kapperszaak in Suriname | Vakwerk met een lach ✂️</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">📍 Zwartenhovenbrugstraat 123, Paramaribo – Loop gerust binnen of maak een afspraak</p>
+</footer>
+
+<!-- simpele smooth scroll voor interne links (geen frameworks) -->
+<script>
+    document.querySelectorAll('.nav-links a, .btn, .whatsapp-btn[href^="#"]').forEach(anchor => {
+        if(anchor.getAttribute('href') && anchor.getAttribute('href').startsWith('#')) {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === "#") return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        }
+    });
+
+    // extra: kleine check voor .btn naar contact
+    const contactBtn = document.querySelector('.btn');
+    if(contactBtn && contactBtn.getAttribute('href') === "#contact") {
+        contactBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const contactSection = document.querySelector('#contact');
+            if(contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    }
+</script>
+</body>
+</html>
